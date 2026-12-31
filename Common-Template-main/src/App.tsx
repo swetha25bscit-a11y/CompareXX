@@ -53,9 +53,15 @@ export function App() {
 
   const filteredSchemes = GOVERNMENT_SCHEMES.filter((scheme) => {
     const matchesCategory = selectedCategory === 'All' || scheme.category === selectedCategory;
+    const q = searchQuery.trim().toLowerCase();
     const matchesSearch =
-      scheme.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      scheme.summary.toLowerCase().includes(searchQuery.toLowerCase());
+      !q ||
+      scheme.name.toLowerCase().includes(q) ||
+      scheme.shortName.toLowerCase().includes(q) ||
+      scheme.category.toLowerCase().includes(q) ||
+      scheme.ministry.toLowerCase().includes(q) ||
+      scheme.benefitType.toLowerCase().includes(q) ||
+      scheme.summary.toLowerCase().includes(q);
     return matchesCategory && matchesSearch;
   });
 

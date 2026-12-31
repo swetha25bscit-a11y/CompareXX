@@ -1,5 +1,5 @@
 import React from 'react';
-import { Search, Eye, Bookmark } from 'lucide-react';
+import { Search, Eye, Bookmark, X } from 'lucide-react';
 import { GovernmentScheme, SchemeCategory } from '../types/scheme';
 
 interface SchemeListingScreenProps {
@@ -47,9 +47,38 @@ export function SchemeListingScreen({
           type="text"
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
-          placeholder="Search government schemes..."
-          className="w-full pl-10 pr-4 py-2.5 text-sm rounded-2xl border border-neutral-200 bg-white text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
+          placeholder="Search by scheme name, keyword, or ministry..."
+          className="w-full pl-10 pr-9 py-2.5 text-sm rounded-2xl border border-neutral-200 bg-white text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
         />
+        {searchQuery && (
+          <button
+            type="button"
+            onClick={() => onSearchChange('')}
+            aria-label="Clear search"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-700"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        )}
+      </div>
+
+      {/* Results Count */}
+      <div className="flex items-center justify-between text-xs text-neutral-500 px-1">
+        <span>
+          Showing <strong className="text-neutral-900">{schemes.length}</strong> matching scheme(s)
+        </span>
+        {(searchQuery || selectedCategory !== 'All') && (
+          <button
+            type="button"
+            onClick={() => {
+              onSearchChange('');
+              onCategoryChange('All');
+            }}
+            className="font-semibold text-[#9A7B1C] hover:underline"
+          >
+            Reset filters
+          </button>
+        )}
       </div>
 
       {/* Category Filter Pills */}
@@ -71,8 +100,21 @@ export function SchemeListingScreen({
 
       {/* Scheme Cards */}
       {schemes.length === 0 ? (
-        <div className="rounded-2xl border border-neutral-200 bg-white p-6 text-center text-xs text-neutral-500">
-          No schemes match your search. Try another keyword or category.
+        <div className="rounded-2xl border border-neutral-200 bg-white p-6 text-center space-y-2.5">
+          <p className="text-sm font-bold text-neutral-900">No schemes found</p>
+          <p className="text-xs text-neutral-500">
+            We couldn&apos;t find any government schemes matching &quot;{searchQuery || selectedCategory}&quot;.
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              onSearchChange('');
+              onCategoryChange('All');
+            }}
+            className="px-4 py-2 rounded-xl bg-[#111111] text-[#D4AF37] text-xs font-bold"
+          >
+            Clear Search &amp; Filters
+          </button>
         </div>
       ) : (
         <div className="space-y-3">
