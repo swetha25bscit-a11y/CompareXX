@@ -27,9 +27,14 @@ export interface GovernmentScheme {
   processingDays: number;
 }
 
+export type GenderOption = 'Male' | 'Female' | 'Other' | 'Prefer not to say';
+
 export interface CitizenProfile {
+  name: string;
   age: number;
-  annualIncome: number;
-  category: SchemeCategory | 'All';
+  gender: GenderOption;
   occupation: string;
+  annualIncome: number;
+  state: string;
+  district: string;
 }

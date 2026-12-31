@@ -12,9 +12,10 @@ import {
 } from 'lucide-react';
 import { APP_CONFIG } from './config/appConfig';
 import { GOVERNMENT_SCHEMES } from './data/schemesData';
-import { GovernmentScheme, SchemeCategory } from './types/scheme';
+import { GovernmentScheme, SchemeCategory, CitizenProfile } from './types/scheme';
 import { WelcomeScreen } from './components/WelcomeScreen';
 import { HomeScreen } from './components/HomeScreen';
+import { ProfileScreen } from './components/ProfileScreen';
 
 type MobileTab = 'home' | 'schemes' | 'compare' | 'saved' | 'profile';
 
@@ -35,8 +36,15 @@ export function App() {
   const [selectedCategory, setSelectedCategory] = useState<SchemeCategory | 'All'>('All');
   const [compareIds, setCompareIds] = useState<string[]>(['pm-kisan', 'ayushman-bharat']);
   const [savedIds, setSavedIds] = useState<string[]>(['pm-kisan']);
-  const [citizenAge, setCitizenAge] = useState('28');
-  const [citizenIncome, setCitizenIncome] = useState('180000');
+  const [citizenProfile, setCitizenProfile] = useState<CitizenProfile>({
+    name: '',
+    age: 28,
+    gender: 'Prefer not to say',
+    occupation: '',
+    annualIncome: 180000,
+    state: '',
+    district: '',
+  });
 
   const filteredSchemes = GOVERNMENT_SCHEMES.filter((scheme) => {
     const matchesCategory = selectedCategory === 'All' || scheme.category === selectedCategory;
@@ -265,47 +273,12 @@ export function App() {
           )}
 
           {activeTab === 'profile' && (
-            <div className="space-y-3">
-              <div className="bg-[#111111] text-white border border-[#D4AF37]/30 rounded-2xl p-4 flex items-center gap-3">
-                <div className="w-11 h-11 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37] flex items-center justify-center">
-                  <User className="w-5 h-5 text-[#D4AF37]" />
-                </div>
-                <div>
-                  <h2 className="text-sm font-bold text-white">Citizen Profile</h2>
-                  <p className="text-xs text-neutral-300">Personalize scheme eligibility</p>
-                </div>
-              </div>
-              <div className="rounded-2xl border border-neutral-200 bg-white p-4 space-y-3 shadow-sm">
-                <div>
-                  <label className="block text-xs font-semibold text-neutral-700 mb-1">
-                    Age (Years)
-                  </label>
-                  <input
-                    type="number"
-                    value={citizenAge}
-                    onChange={(e) => setCitizenAge(e.target.value)}
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-neutral-700 mb-1">
-                    Annual Household Income (₹)
-                  </label>
-                  <input
-                    type="number"
-                    value={citizenIncome}
-                    onChange={(e) => setCitizenIncome(e.target.value)}
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
-                  />
-                </div>
-                <div className="pt-1 flex items-center gap-2 text-xs text-neutral-600">
-                  <CheckCircle2 className="w-4 h-4 text-[#D4AF37]" />
-                  <span>
-                    SavedLocally • {savedIds.length} saved, {compareIds.length} comparing
-                  </span>
-                </div>
-              </div>
-            </div>
+            <ProfileScreen
+              profile={citizenProfile}
+              onSaveProfile={setCitizenProfile}
+              savedCount={savedIds.length}
+              compareCount={compareIds.length}
+            />
           )}
         </main>
 
