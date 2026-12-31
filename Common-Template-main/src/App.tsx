@@ -12,6 +12,7 @@ import {
 import { APP_CONFIG } from './config/appConfig';
 import { GOVERNMENT_SCHEMES } from './data/schemesData';
 import { GovernmentScheme, SchemeCategory } from './types/scheme';
+import { WelcomeScreen } from './components/WelcomeScreen';
 
 type MobileTab = 'explore' | 'compare' | 'calculator' | 'guide';
 
@@ -26,6 +27,7 @@ const CATEGORIES: Array<SchemeCategory | 'All'> = [
 ];
 
 export function App() {
+  const [showWelcome, setShowWelcome] = useState(true);
   const [activeTab, setActiveTab] = useState<MobileTab>('explore');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<SchemeCategory | 'All'>('All');
@@ -52,6 +54,10 @@ export function App() {
       return [...prev, id];
     });
   };
+
+  if (showWelcome) {
+    return <WelcomeScreen onGetStarted={() => setShowWelcome(false)} />;
+  }
 
   return (
     <div className="min-h-screen bg-[#F8F7F4] text-neutral-900 flex justify-center">
