@@ -54,22 +54,24 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-900 flex justify-center">
+    <div className="min-h-screen bg-[#F8F7F4] text-neutral-900 flex justify-center">
       {/* Mobile App Container */}
-      <div className="w-full max-w-md bg-white min-h-screen shadow-xl flex flex-col relative">
-        {/* Top App Bar */}
-        <header className="sticky top-0 z-20 bg-indigo-700 text-white px-4 py-3.5 shadow-sm">
+      <div className="w-full max-w-md bg-[#F8F7F4] min-h-screen shadow-2xl flex flex-col relative border-x border-neutral-200/80">
+        {/* Top App Bar - Black & Gold */}
+        <header className="sticky top-0 z-20 bg-[#111111] text-white px-4 py-3.5 shadow-md border-b border-[#D4AF37]/30">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center">
-                <ShieldCheck className="w-5 h-5 text-white" />
+              <div className="w-9 h-9 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center">
+                <ShieldCheck className="w-5 h-5 text-[#D4AF37]" />
               </div>
               <div>
-                <h1 className="text-lg font-bold leading-tight">{APP_CONFIG.appName}</h1>
-                <p className="text-[11px] text-indigo-100">{APP_CONFIG.tagline}</p>
+                <h1 className="text-lg font-bold tracking-tight leading-tight text-white">
+                  {APP_CONFIG.appName}
+                </h1>
+                <p className="text-[11px] text-neutral-300">{APP_CONFIG.tagline}</p>
               </div>
             </div>
-            <span className="text-[11px] font-semibold bg-white/20 px-2.5 py-1 rounded-full">
+            <span className="text-[11px] font-semibold bg-[#D4AF37] text-[#111111] px-2.5 py-1 rounded-full">
               App ID: {APP_CONFIG.appId}
             </span>
           </div>
@@ -86,7 +88,7 @@ export function App() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search government schemes..."
-                  className="w-full pl-9 pr-4 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full pl-9 pr-4 py-2.5 text-sm rounded-xl border border-neutral-200 bg-white text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
                 />
               </div>
 
@@ -95,10 +97,10 @@ export function App() {
                   <button
                     key={cat}
                     onClick={() => setSelectedCategory(cat)}
-                    className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition ${
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${
                       selectedCategory === cat
-                        ? 'bg-indigo-600 text-white'
-                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                        ? 'bg-[#111111] text-[#D4AF37] border border-[#D4AF37]/40 shadow-sm'
+                        : 'bg-white text-neutral-700 border border-neutral-200 hover:bg-neutral-100'
                     }`}
                   >
                     {cat}
@@ -112,32 +114,32 @@ export function App() {
                   return (
                     <div
                       key={scheme.id}
-                      className="rounded-2xl border border-slate-200 p-4 bg-white shadow-sm space-y-2.5"
+                      className="rounded-2xl border border-neutral-200/90 p-4 bg-white shadow-sm space-y-2.5"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <span className="inline-block text-[10px] font-semibold uppercase tracking-wide text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md">
+                          <span className="inline-block text-[10px] font-semibold uppercase tracking-wide text-[#9A7B1C] bg-[#FEF6DC] px-2.5 py-0.5 rounded-md">
                             {scheme.category}
                           </span>
-                          <h2 className="text-base font-bold text-slate-900 mt-1">{scheme.name}</h2>
+                          <h2 className="text-base font-bold text-neutral-900 mt-1">{scheme.name}</h2>
                         </div>
                         <button
                           onClick={() => toggleCompare(scheme.id)}
-                          className={`text-xs font-semibold px-2.5 py-1.5 rounded-lg border transition ${
+                          className={`text-xs font-semibold px-3 py-1.5 rounded-xl border transition ${
                             isSelected
-                              ? 'bg-indigo-600 text-white border-indigo-600'
-                              : 'bg-white text-indigo-600 border-indigo-200 hover:bg-indigo-50'
+                              ? 'bg-[#111111] text-[#D4AF37] border-[#111111]'
+                              : 'bg-white text-neutral-900 border-neutral-300 hover:border-[#D4AF37] hover:bg-[#FEF6DC]/50'
                           }`}
                         >
                           {isSelected ? 'Selected' : '+ Compare'}
                         </button>
                       </div>
-                      <p className="text-xs text-slate-600 leading-relaxed">{scheme.summary}</p>
-                      <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
-                        <span className="font-semibold text-emerald-700">
+                      <p className="text-xs text-neutral-600 leading-relaxed">{scheme.summary}</p>
+                      <div className="flex items-center justify-between pt-2 border-t border-neutral-100 text-xs">
+                        <span className="font-bold text-neutral-900">
                           Up to ₹{scheme.maxBenefitAmount.toLocaleString('en-IN')}
                         </span>
-                        <span className="text-slate-500">{scheme.benefitType}</span>
+                        <span className="text-neutral-500 font-medium">{scheme.benefitType}</span>
                       </div>
                     </div>
                   );
@@ -148,9 +150,9 @@ export function App() {
 
           {activeTab === 'compare' && (
             <div className="space-y-3">
-              <div className="bg-indigo-50 border border-indigo-100 rounded-2xl p-3.5">
-                <h2 className="text-sm font-bold text-indigo-950">Side-by-Side Comparison</h2>
-                <p className="text-xs text-indigo-700 mt-0.5">
+              <div className="bg-[#111111] text-white border border-[#D4AF37]/30 rounded-2xl p-4">
+                <h2 className="text-sm font-bold text-[#D4AF37]">Side-by-Side Comparison</h2>
+                <p className="text-xs text-neutral-300 mt-0.5">
                   Comparing {comparedSchemes.length} selected scheme(s). Select up to 3 from Explore.
                 </p>
               </div>
@@ -232,7 +234,7 @@ export function App() {
         </main>
 
         {/* Bottom Mobile Navigation */}
-        <nav className="sticky bottom-0 z-20 bg-white border-t border-slate-200 px-2 py-2 grid grid-cols-4 gap-1">
+        <nav className="sticky bottom-0 z-20 bg-white border-t border-neutral-200 px-2 py-2 grid grid-cols-4 gap-1">
           {[
             { id: 'explore', label: 'Explore', icon: Compass },
             { id: 'compare', label: 'Compare', icon: GitCompare },
@@ -245,8 +247,10 @@ export function App() {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as MobileTab)}
-                className={`flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium transition ${
-                  active ? 'text-indigo-700 bg-indigo-50' : 'text-slate-500 hover:text-slate-800'
+                className={`flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition ${
+                  active
+                    ? 'bg-[#111111] text-[#D4AF37]'
+                    : 'text-neutral-500 hover:text-neutral-900'
                 }`}
               >
                 <Icon className="w-5 h-5 mb-0.5" />

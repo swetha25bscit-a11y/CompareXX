@@ -9,7 +9,15 @@
   }
 
   body {
-    @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100;
+    @apply bg-[#F8F7F4] text-neutral-900 antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  :root {
+    --cx-black: #111111;
+    --cx-gold: #d4af37;
+    --cx-gold-soft: #fef6dc;
+    --cx-bg-light: #f8f7f4;
   }
 
   /* Refined scrollbars */
