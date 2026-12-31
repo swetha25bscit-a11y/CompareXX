@@ -1,9 +1,11 @@
 import React from 'react';
 import { Search, Eye, Bookmark, X } from 'lucide-react';
-import { GovernmentScheme, SchemeCategory } from '../types/scheme';
+import { GovernmentScheme, SchemeCategory, CitizenProfile } from '../types/scheme';
+import { checkSchemeEligibility } from '../utils/eligibility';
 
 interface SchemeListingScreenProps {
   schemes: GovernmentScheme[];
+  profile: CitizenProfile;
   searchQuery: string;
   onSearchChange: (q: string) => void;
   selectedCategory: SchemeCategory | 'All';
@@ -28,6 +30,7 @@ const CATEGORIES: Array<SchemeCategory | 'All'> = [
 
 export function SchemeListingScreen({
   schemes,
+  profile,
   searchQuery,
   onSearchChange,
   selectedCategory,
@@ -121,6 +124,13 @@ export function SchemeListingScreen({
           {schemes.map((scheme) => {
             const isSelected = compareIds.includes(scheme.id);
             const isSaved = savedIds.includes(scheme.id);
+            const eligibility = checkSchemeEligibility(scheme, profile);
+            const badgeStyle =
+              eligibility.status === 'Eligible'
+                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                : eligibility.status === 'Not Eligible'
+                ? 'bg-red-50 text-red-700 border-red-200'
+                : 'bg-[#FEF6DC] text-[#9A7B1C] border-[#D4AF37]/40';
 
             return (
               <div
@@ -129,9 +139,16 @@ export function SchemeListingScreen({
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <span className="inline-block text-[10px] font-semibold uppercase tracking-wide text-[#9A7B1C] bg-[#FEF6DC] px-2.5 py-0.5 rounded-md">
-                      {scheme.category}
-                    </span>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="inline-block text-[10px] font-semibold uppercase tracking-wide text-[#9A7B1C] bg-[#FEF6DC] px-2.5 py-0.5 rounded-md">
+                        {scheme.category}
+                      </span>
+                      <span
+                        className={`inline-block text-[10px] font-bold px-2 py-0.5 rounded-md border ${badgeStyle}`}
+                      >
+                        {eligibility.status}
+                      </span>
+                    </div>
                     <h2 className="text-base font-bold text-neutral-900 mt-1">
                       {scheme.name}
                     </h2>

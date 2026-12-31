@@ -140,6 +140,7 @@ export function App() {
           {activeTab === 'schemes' && (
             <SchemeListingScreen
               schemes={filteredSchemes}
+              profile={citizenProfile}
               searchQuery={searchQuery}
               onSearchChange={setSearchQuery}
               selectedCategory={selectedCategory}
