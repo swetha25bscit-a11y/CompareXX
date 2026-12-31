@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   ArrowLeft,
   GitCompare,
-  CheckCircle2,
+  CheckSquare,
+  Square,
   FileText,
   ExternalLink,
   Clock,
@@ -23,6 +24,30 @@ export function SchemeDetailsScreen({
   onBack,
   onToggleCompare,
 }: SchemeDetailsScreenProps) {
+  const storageKey = `comparex_docs_${scheme.id}`;
+  const [checkedDocs, setCheckedDocs] = useState<string[]>(() => {
+    try {
+      const saved = localStorage.getItem(storageKey);
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(checkedDocs));
+    } catch {
+      // ignore storage errors
+    }
+  }, [storageKey, checkedDocs]);
+
+  const toggleDoc = (doc: string) => {
+    setCheckedDocs((prev) =>
+      prev.includes(doc) ? prev.filter((d) => d !== doc) : [...prev, doc]
+    );
+  };
+
   return (
     <div className="space-y-4">
       {/* Top Action Bar */}
@@ -109,20 +134,43 @@ export function SchemeDetailsScreen({
         </p>
       </div>
 
-      {/* Recognized Documents */}
-      <div className="rounded-2xl bg-white border border-neutral-200 p-4 space-y-2 shadow-sm">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-500 flex items-center gap-1.5">
-          <FileText className="w-4 h-4 text-[#D4AF37]" />
-          Recognized Documents
-        </h3>
-        <ul className="space-y-1.5">
-          {scheme.requiredDocuments.map((doc) => (
-            <li key={doc} className="text-xs text-neutral-800 flex items-center gap-2">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
-              <span>{doc}</span>
-            </li>
-          ))}
-        </ul>
+      {/* Recognized Documents Checklist */}
+      <div className="rounded-2xl bg-white border border-neutral-200 p-4 space-y-2.5 shadow-sm">
+        <div className="flex items-center justify-between">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-500 flex items-center gap-1.5">
+            <FileText className="w-4 h-4 text-[#D4AF37]" />
+            Recognized Documents Checklist
+          </h3>
+          <span className="text-[11px] font-semibold text-[#9A7B1C] bg-[#FEF6DC] px-2 py-0.5 rounded-md">
+            {checkedDocs.length}/{scheme.requiredDocuments.length} Ready
+          </span>
+        </div>
+        <div className="space-y-1.5">
+          {scheme.requiredDocuments.map((doc) => {
+            const isChecked = checkedDocs.includes(doc);
+            return (
+              <button
+                key={doc}
+                type="button"
+                onClick={() => toggleDoc(doc)}
+                className={`w-full text-left text-xs flex items-center gap-2.5 p-2 rounded-xl border transition ${
+                  isChecked
+                    ? 'bg-emerald-50/70 border-emerald-200 text-emerald-900'
+                    : 'bg-neutral-50 border-neutral-200/70 text-neutral-800 hover:border-[#D4AF37]'
+                }`}
+              >
+                {isChecked ? (
+                  <CheckSquare className="w-4 h-4 text-emerald-600 shrink-0" />
+                ) : (
+                  <Square className="w-4 h-4 text-neutral-400 shrink-0" />
+                )}
+                <span className={isChecked ? 'line-through font-medium' : 'font-medium'}>
+                  {doc}
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Application Procedure */}
