@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import {
   Home,
-  Compass,
+  FileText,
   GitCompare,
-  Calculator,
-  BookOpen,
+  Bookmark,
+  User,
   ShieldCheck,
   Search,
   ChevronRight,
@@ -16,7 +16,7 @@ import { GovernmentScheme, SchemeCategory } from './types/scheme';
 import { WelcomeScreen } from './components/WelcomeScreen';
 import { HomeScreen } from './components/HomeScreen';
 
-type MobileTab = 'home' | 'explore' | 'compare' | 'calculator' | 'guide';
+type MobileTab = 'home' | 'schemes' | 'compare' | 'saved' | 'profile';
 
 const CATEGORIES: Array<SchemeCategory | 'All'> = [
   'All',
@@ -34,6 +34,9 @@ export function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<SchemeCategory | 'All'>('All');
   const [compareIds, setCompareIds] = useState<string[]>(['pm-kisan', 'ayushman-bharat']);
+  const [savedIds, setSavedIds] = useState<string[]>(['pm-kisan']);
+  const [citizenAge, setCitizenAge] = useState('28');
+  const [citizenIncome, setCitizenIncome] = useState('180000');
 
   const filteredSchemes = GOVERNMENT_SCHEMES.filter((scheme) => {
     const matchesCategory = selectedCategory === 'All' || scheme.category === selectedCategory;
@@ -56,6 +59,14 @@ export function App() {
       return [...prev, id];
     });
   };
+
+  const toggleSaved = (id: string) => {
+    setSavedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  const savedSchemes = GOVERNMENT_SCHEMES.filter((s) => savedIds.includes(s.id));
 
   if (showWelcome) {
     return <WelcomeScreen onGetStarted={() => setShowWelcome(false)} />;
@@ -98,7 +109,7 @@ export function App() {
             />
           )}
 
-          {activeTab === 'explore' && (
+          {activeTab === 'schemes' && (
             <>
               <div className="relative">
                 <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -214,40 +225,86 @@ export function App() {
             </div>
           )}
 
-          {activeTab === 'calculator' && (
-            <div className="rounded-2xl border border-slate-200 p-4 space-y-3">
-              <h2 className="text-base font-bold text-slate-900">Benefit Estimator</h2>
-              <p className="text-xs text-slate-600">
-                Enter your household details to estimate eligible scheme benefits (coming in next phase).
-              </p>
-              <div className="bg-slate-50 rounded-xl p-3 text-xs text-slate-500">
-                Currently showing {GOVERNMENT_SCHEMES.length} active government schemes ready for calculation.
+          {activeTab === 'saved' && (
+            <div className="space-y-3">
+              <div className="bg-[#111111] text-white border border-[#D4AF37]/30 rounded-2xl p-4">
+                <h2 className="text-sm font-bold text-[#D4AF37]">Saved Schemes</h2>
+                <p className="text-xs text-neutral-300 mt-0.5">
+                  {savedSchemes.length} scheme(s) bookmarked for quick access.
+                </p>
               </div>
+              {savedSchemes.length === 0 ? (
+                <div className="rounded-2xl border border-neutral-200 bg-white p-6 text-center text-xs text-neutral-500">
+                  No saved schemes yet. Tap the bookmark icon on any scheme to save it here.
+                </div>
+              ) : (
+                savedSchemes.map((scheme) => (
+                  <div
+                    key={scheme.id}
+                    className="rounded-2xl border border-neutral-200 bg-white p-4 shadow-sm flex items-center justify-between gap-3"
+                  >
+                    <div>
+                      <span className="inline-block text-[10px] font-semibold uppercase tracking-wide text-[#9A7B1C] bg-[#FEF6DC] px-2 py-0.5 rounded-md">
+                        {scheme.category}
+                      </span>
+                      <h3 className="text-sm font-bold text-neutral-900 mt-1">{scheme.name}</h3>
+                      <p className="text-xs text-neutral-500">
+                        Up to ₹{scheme.maxBenefitAmount.toLocaleString('en-IN')}
+                      </p>
+                    </div>
+                    <button
+                      onClick={() => toggleSaved(scheme.id)}
+                      className="text-xs font-semibold px-3 py-1.5 rounded-xl bg-[#FEF6DC] text-[#9A7B1C] border border-[#D4AF37]/40"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                ))
+              )}
             </div>
           )}
 
-          {activeTab === 'guide' && (
+          {activeTab === 'profile' && (
             <div className="space-y-3">
-              <div className="rounded-2xl border border-slate-200 p-4 space-y-2">
-                <h2 className="text-base font-bold text-slate-900">Next-Step Guidance</h2>
-                <p className="text-xs text-slate-600">{APP_CONFIG.description}</p>
-              </div>
-              {comparedSchemes.map((scheme) => (
-                <div key={scheme.id} className="rounded-2xl border border-slate-200 p-4 space-y-2">
-                  <h3 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-indigo-600" />
-                    {scheme.shortName} — Action Steps
-                  </h3>
-                  <ul className="space-y-1.5">
-                    {scheme.nextSteps.map((step, idx) => (
-                      <li key={idx} className="text-xs text-slate-600 flex items-start gap-1.5">
-                        <ChevronRight className="w-3.5 h-3.5 text-indigo-500 shrink-0 mt-0.5" />
-                        <span>{step}</span>
-                      </li>
-                    ))}
-                  </ul>
+              <div className="bg-[#111111] text-white border border-[#D4AF37]/30 rounded-2xl p-4 flex items-center gap-3">
+                <div className="w-11 h-11 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37] flex items-center justify-center">
+                  <User className="w-5 h-5 text-[#D4AF37]" />
                 </div>
-              ))}
+                <div>
+                  <h2 className="text-sm font-bold text-white">Citizen Profile</h2>
+                  <p className="text-xs text-neutral-300">Personalize scheme eligibility</p>
+                </div>
+              </div>
+              <div className="rounded-2xl border border-neutral-200 bg-white p-4 space-y-3 shadow-sm">
+                <div>
+                  <label className="block text-xs font-semibold text-neutral-700 mb-1">
+                    Age (Years)
+                  </label>
+                  <input
+                    type="number"
+                    value={citizenAge}
+                    onChange={(e) => setCitizenAge(e.target.value)}
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-neutral-700 mb-1">
+                    Annual Household Income (₹)
+                  </label>
+                  <input
+                    type="number"
+                    value={citizenIncome}
+                    onChange={(e) => setCitizenIncome(e.target.value)}
+                    className="w-full px-3 py-2 text-sm rounded-xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
+                  />
+                </div>
+                <div className="pt-1 flex items-center gap-2 text-xs text-neutral-600">
+                  <CheckCircle2 className="w-4 h-4 text-[#D4AF37]" />
+                  <span>
+                    SavedLocally • {savedIds.length} saved, {compareIds.length} comparing
+                  </span>
+                </div>
+              </div>
             </div>
           )}
         </main>
@@ -256,10 +313,10 @@ export function App() {
         <nav className="sticky bottom-0 z-20 bg-white border-t border-neutral-200 px-2 py-2 grid grid-cols-5 gap-1">
           {[
             { id: 'home', label: 'Home', icon: Home },
-            { id: 'explore', label: 'Explore', icon: Compass },
+            { id: 'schemes', label: 'Schemes', icon: FileText },
             { id: 'compare', label: 'Compare', icon: GitCompare },
-            { id: 'calculator', label: 'Calculate', icon: Calculator },
-            { id: 'guide', label: 'Guide', icon: BookOpen },
+            { id: 'saved', label: 'Saved', icon: Bookmark },
+            { id: 'profile', label: 'Profile', icon: User },
           ].map((tab) => {
             const Icon = tab.icon;
             const active = activeTab === tab.id;

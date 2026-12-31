@@ -15,7 +15,7 @@ interface HomeScreenProps {
   schemes: GovernmentScheme[];
   searchQuery: string;
   onSearchChange: (q: string) => void;
-  onNavigate: (tab: 'home' | 'explore' | 'compare' | 'calculator' | 'guide') => void;
+  onNavigate: (tab: 'home' | 'schemes' | 'compare' | 'saved' | 'profile') => void;
   onToggleCompare: (id: string) => void;
   compareIds: string[];
 }
@@ -32,7 +32,7 @@ export function HomeScreen({
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    onNavigate('explore');
+    onNavigate('schemes');
   };
 
   return (
@@ -87,16 +87,16 @@ export function HomeScreen({
         <div className="grid grid-cols-2 gap-2.5">
           {[
             {
-              id: 'explore' as const,
+              id: 'schemes' as const,
               title: 'Explore Schemes',
               subtitle: 'Browse all categories',
               icon: Compass,
             },
             {
-              id: 'calculator' as const,
-              title: 'Benefit Calculator',
-              subtitle: 'Estimate your support',
-              icon: Calculator,
+              id: 'saved' as const,
+              title: 'Saved Schemes',
+              subtitle: 'Your bookmarked list',
+              icon: BookOpen,
             },
             {
               id: 'compare' as const,
@@ -105,10 +105,10 @@ export function HomeScreen({
               icon: GitCompare,
             },
             {
-              id: 'guide' as const,
-              title: 'Next-Step Guide',
-              subtitle: 'Docs & how to apply',
-              icon: BookOpen,
+              id: 'profile' as const,
+              title: 'Citizen Profile',
+              subtitle: 'Set age & income',
+              icon: Calculator,
             },
           ].map((action) => {
             const Icon = action.icon;
@@ -136,7 +136,7 @@ export function HomeScreen({
             Featured Govt Schemes
           </h3>
           <button
-            onClick={() => onNavigate('explore')}
+            onClick={() => onNavigate('schemes')}
             className="text-xs font-semibold text-neutral-900 flex items-center gap-0.5 hover:text-[#9A7B1C]"
           >
             View all <ChevronRight className="w-3.5 h-3.5" />
