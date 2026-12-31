@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  Home,
   Compass,
   GitCompare,
   Calculator,
@@ -13,8 +14,9 @@ import { APP_CONFIG } from './config/appConfig';
 import { GOVERNMENT_SCHEMES } from './data/schemesData';
 import { GovernmentScheme, SchemeCategory } from './types/scheme';
 import { WelcomeScreen } from './components/WelcomeScreen';
+import { HomeScreen } from './components/HomeScreen';
 
-type MobileTab = 'explore' | 'compare' | 'calculator' | 'guide';
+type MobileTab = 'home' | 'explore' | 'compare' | 'calculator' | 'guide';
 
 const CATEGORIES: Array<SchemeCategory | 'All'> = [
   'All',
@@ -28,7 +30,7 @@ const CATEGORIES: Array<SchemeCategory | 'All'> = [
 
 export function App() {
   const [showWelcome, setShowWelcome] = useState(true);
-  const [activeTab, setActiveTab] = useState<MobileTab>('explore');
+  const [activeTab, setActiveTab] = useState<MobileTab>('home');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<SchemeCategory | 'All'>('All');
   const [compareIds, setCompareIds] = useState<string[]>(['pm-kisan', 'ayushman-bharat']);
@@ -85,6 +87,17 @@ export function App() {
 
         {/* Main Scrollable Content */}
         <main className="flex-1 overflow-y-auto px-4 py-4 pb-24 space-y-4">
+          {activeTab === 'home' && (
+            <HomeScreen
+              schemes={GOVERNMENT_SCHEMES}
+              searchQuery={searchQuery}
+              onSearchChange={setSearchQuery}
+              onNavigate={setActiveTab}
+              onToggleCompare={toggleCompare}
+              compareIds={compareIds}
+            />
+          )}
+
           {activeTab === 'explore' && (
             <>
               <div className="relative">
@@ -240,8 +253,9 @@ export function App() {
         </main>
 
         {/* Bottom Mobile Navigation */}
-        <nav className="sticky bottom-0 z-20 bg-white border-t border-neutral-200 px-2 py-2 grid grid-cols-4 gap-1">
+        <nav className="sticky bottom-0 z-20 bg-white border-t border-neutral-200 px-2 py-2 grid grid-cols-5 gap-1">
           {[
+            { id: 'home', label: 'Home', icon: Home },
             { id: 'explore', label: 'Explore', icon: Compass },
             { id: 'compare', label: 'Compare', icon: GitCompare },
             { id: 'calculator', label: 'Calculate', icon: Calculator },
