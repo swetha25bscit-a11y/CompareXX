@@ -19,6 +19,7 @@ import { ProfileScreen } from './components/ProfileScreen';
 import { PersonalInfoForm } from './components/PersonalInfoForm';
 import { SchemeListingScreen } from './components/SchemeListingScreen';
 import { SchemeDetailsScreen } from './components/SchemeDetailsScreen';
+import { ComparisonScreen } from './components/ComparisonScreen';
 
 type MobileTab = 'home' | 'schemes' | 'compare' | 'saved' | 'profile';
 
@@ -155,50 +156,11 @@ export function App() {
           )}
 
           {activeTab === 'compare' && (
-            <div className="space-y-3">
-              <div className="bg-[#111111] text-white border border-[#D4AF37]/30 rounded-2xl p-4">
-                <h2 className="text-sm font-bold text-[#D4AF37]">Side-by-Side Comparison</h2>
-                <p className="text-xs text-neutral-300 mt-0.5">
-                  Comparing {comparedSchemes.length} selected scheme(s). Select up to 3 from Explore.
-                </p>
-              </div>
-              {comparedSchemes.length === 0 ? (
-                <p className="text-sm text-slate-500 text-center py-8">
-                  No schemes selected. Tap &quot;+ Compare&quot; on any scheme in Explore.
-                </p>
-              ) : (
-                <div className="space-y-3">
-                  {comparedSchemes.map((scheme) => (
-                    <div key={scheme.id} className="rounded-2xl border border-slate-200 p-4 space-y-2">
-                      <div className="flex items-center justify-between">
-                        <h3 className="font-bold text-sm text-slate-900">{scheme.shortName}</h3>
-                        <span className="text-xs font-semibold text-emerald-700">
-                          ₹{scheme.maxBenefitAmount.toLocaleString('en-IN')}
-                        </span>
-                      </div>
-                      <div className="grid grid-cols-2 gap-2 text-xs text-slate-600">
-                        <div>
-                          <span className="text-slate-400 block">Age Limit</span>
-                          {scheme.eligibility.minAge}–{scheme.eligibility.maxAge} yrs
-                        </div>
-                        <div>
-                          <span className="text-slate-400 block">Max Income</span>
-                          ₹{scheme.eligibility.maxAnnualIncome.toLocaleString('en-IN')}
-                        </div>
-                        <div>
-                          <span className="text-slate-400 block">Processing</span>
-                          ~{scheme.processingDays} days
-                        </div>
-                        <div>
-                          <span className="text-slate-400 block">Type</span>
-                          {scheme.benefitType}
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
+            <ComparisonScreen
+              schemes={comparedSchemes}
+              profile={citizenProfile}
+              onSelectSchemes={() => setActiveTab('schemes')}
+            />
           )}
 
           {activeTab === 'saved' && (
