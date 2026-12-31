@@ -6,8 +6,7 @@ import {
   Bookmark,
   User,
   ShieldCheck,
-  Search,
-  ChevronRight,
+  Bell,
   CheckCircle2,
 } from 'lucide-react';
 import { APP_CONFIG } from './config/appConfig';
@@ -20,6 +19,7 @@ import { PersonalInfoForm } from './components/PersonalInfoForm';
 import { SchemeListingScreen } from './components/SchemeListingScreen';
 import { SchemeDetailsScreen } from './components/SchemeDetailsScreen';
 import { ComparisonScreen } from './components/ComparisonScreen';
+import { NotificationsScreen, AppNotification } from './components/NotificationsScreen';
 
 type MobileTab = 'home' | 'schemes' | 'compare' | 'saved' | 'profile';
 
@@ -40,6 +40,33 @@ export function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<SchemeCategory | 'All'>('All');
   const [selectedScheme, setSelectedScheme] = useState<GovernmentScheme | null>(null);
+  const [showNotifications, setShowNotifications] = useState(false);
+  const [notifications, setNotifications] = useState<AppNotification[]>([
+    {
+      id: 'n1',
+      title: 'PM-KISAN e-KYC Reminder',
+      message: 'Complete your e-KYC before the next installment cycle to avoid payment delays.',
+      type: 'Saved Update',
+      date: 'Today',
+      read: false,
+    },
+    {
+      id: 'n2',
+      title: 'NSP Scholarship Window Open',
+      message: 'Submit your bonafide student certificate and income proof on scholarships.gov.in.',
+      type: 'Application Reminder',
+      date: '2 days ago',
+      read: false,
+    },
+    {
+      id: 'n3',
+      title: 'Ayushman Bharat Card Verification',
+      message: 'Keep your Aadhaar and Ration Card ready when visiting an empanelled hospital.',
+      type: 'Application Reminder',
+      date: '5 days ago',
+      read: true,
+    },
+  ]);
   const [compareIds, setCompareIds] = useState<string[]>(['pm-kisan', 'ayushman-bharat']);
   const [savedIds, setSavedIds] = useState<string[]>(() => {
     try {
@@ -125,15 +152,43 @@ export function App() {
                 <p className="text-[11px] text-neutral-300">{APP_CONFIG.tagline}</p>
               </div>
             </div>
-            <span className="text-[11px] font-semibold bg-[#D4AF37] text-[#111111] px-2.5 py-1 rounded-full">
-              App ID: {APP_CONFIG.appId}
-            </span>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setShowNotifications((prev) => !prev)}
+                aria-label="Notifications"
+                className="relative p-2 rounded-xl bg-white/10 text-[#D4AF37] hover:bg-white/20 transition"
+              >
+                <Bell className="w-4 h-4" />
+                {notifications.some((n) => !n.read) && (
+                  <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#D4AF37] text-[#111111] text-[10px] font-extrabold flex items-center justify-center">
+                    {notifications.filter((n) => !n.read).length}
+                  </span>
+                )}
+              </button>
+              <span className="text-[11px] font-semibold bg-[#D4AF37] text-[#111111] px-2.5 py-1 rounded-full">
+                App ID: {APP_CONFIG.appId}
+              </span>
+            </div>
           </div>
         </header>
 
         {/* Main Scrollable Content */}
         <main className="flex-1 overflow-y-auto px-4 py-4 pb-24 space-y-4">
-          {selectedScheme ? (
+          {showNotifications ? (
+            <NotificationsScreen
+              notifications={notifications}
+              onMarkRead={(id) =>
+                setNotifications((prev) =>
+                  prev.map((n) => (n.id === id ? { ...n, read: true } : n))
+                )
+              }
+              onDelete={(id) =>
+                setNotifications((prev) => prev.filter((n) => n.id !== id))
+              }
+              onClearAll={() => setNotifications([])}
+              onBack={() => setShowNotifications(false)}
+            />
+          ) : selectedScheme ? (
             <SchemeDetailsScreen
               scheme={selectedScheme}
               isCompared={compareIds.includes(selectedScheme.id)}
