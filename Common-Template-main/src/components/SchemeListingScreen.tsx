@@ -17,12 +17,13 @@ interface SchemeListingScreenProps {
 
 const CATEGORIES: Array<SchemeCategory | 'All'> = [
   'All',
-  'Agriculture',
-  'Healthcare',
-  'Housing',
   'Education',
+  'Agriculture',
+  'Women Welfare',
   'Employment',
-  'Financial Inclusion',
+  'Health',
+  'Housing',
+  'Financial Assistance',
 ];
 
 export function SchemeListingScreen({

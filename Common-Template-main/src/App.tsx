@@ -23,12 +23,13 @@ type MobileTab = 'home' | 'schemes' | 'compare' | 'saved' | 'profile';
 
 const CATEGORIES: Array<SchemeCategory | 'All'> = [
   'All',
-  'Agriculture',
-  'Healthcare',
-  'Housing',
   'Education',
+  'Agriculture',
+  'Women Welfare',
   'Employment',
-  'Financial Inclusion',
+  'Health',
+  'Housing',
+  'Financial Assistance',
 ];
 
 export function App() {

@@ -1,10 +1,11 @@
 export type SchemeCategory =
   | 'Education'
-  | 'Healthcare'
   | 'Agriculture'
-  | 'Housing'
+  | 'Women Welfare'
   | 'Employment'
-  | 'Financial Inclusion';
+  | 'Health'
+  | 'Housing'
+  | 'Financial Assistance';
 
 export interface GovernmentScheme {
   id: string;
