@@ -17,6 +17,7 @@ import { WelcomeScreen } from './components/WelcomeScreen';
 import { HomeScreen } from './components/HomeScreen';
 import { ProfileScreen } from './components/ProfileScreen';
 import { PersonalInfoForm } from './components/PersonalInfoForm';
+import { SchemeListingScreen } from './components/SchemeListingScreen';
 
 type MobileTab = 'home' | 'schemes' | 'compare' | 'saved' | 'profile';
 
@@ -119,72 +120,18 @@ export function App() {
           )}
 
           {activeTab === 'schemes' && (
-            <>
-              <div className="relative">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search government schemes..."
-                  className="w-full pl-9 pr-4 py-2.5 text-sm rounded-xl border border-neutral-200 bg-white text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
-                />
-              </div>
-
-              <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
-                {CATEGORIES.map((cat) => (
-                  <button
-                    key={cat}
-                    onClick={() => setSelectedCategory(cat)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${
-                      selectedCategory === cat
-                        ? 'bg-[#111111] text-[#D4AF37] border border-[#D4AF37]/40 shadow-sm'
-                        : 'bg-white text-neutral-700 border border-neutral-200 hover:bg-neutral-100'
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                ))}
-              </div>
-
-              <div className="space-y-3">
-                {filteredSchemes.map((scheme: GovernmentScheme) => {
-                  const isSelected = compareIds.includes(scheme.id);
-                  return (
-                    <div
-                      key={scheme.id}
-                      className="rounded-2xl border border-neutral-200/90 p-4 bg-white shadow-sm space-y-2.5"
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <div>
-                          <span className="inline-block text-[10px] font-semibold uppercase tracking-wide text-[#9A7B1C] bg-[#FEF6DC] px-2.5 py-0.5 rounded-md">
-                            {scheme.category}
-                          </span>
-                          <h2 className="text-base font-bold text-neutral-900 mt-1">{scheme.name}</h2>
-                        </div>
-                        <button
-                          onClick={() => toggleCompare(scheme.id)}
-                          className={`text-xs font-semibold px-3 py-1.5 rounded-xl border transition ${
-                            isSelected
-                              ? 'bg-[#111111] text-[#D4AF37] border-[#111111]'
-                              : 'bg-white text-neutral-900 border-neutral-300 hover:border-[#D4AF37] hover:bg-[#FEF6DC]/50'
-                          }`}
-                        >
-                          {isSelected ? 'Selected' : '+ Compare'}
-                        </button>
-                      </div>
-                      <p className="text-xs text-neutral-600 leading-relaxed">{scheme.summary}</p>
-                      <div className="flex items-center justify-between pt-2 border-t border-neutral-100 text-xs">
-                        <span className="font-bold text-neutral-900">
-                          Up to ₹{scheme.maxBenefitAmount.toLocaleString('en-IN')}
-                        </span>
-                        <span className="text-neutral-500 font-medium">{scheme.benefitType}</span>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </>
+            <SchemeListingScreen
+              schemes={filteredSchemes}
+              searchQuery={searchQuery}
+              onSearchChange={setSearchQuery}
+              selectedCategory={selectedCategory}
+              onCategoryChange={setSelectedCategory}
+              compareIds={compareIds}
+              savedIds={savedIds}
+              onToggleCompare={toggleCompare}
+              onToggleSaved={toggleSaved}
+              onViewDetails={() => setActiveTab('compare')}
+            />
           )}
 
           {activeTab === 'compare' && (
