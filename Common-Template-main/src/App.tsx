@@ -16,6 +16,7 @@ import { GovernmentScheme, SchemeCategory, CitizenProfile } from './types/scheme
 import { WelcomeScreen } from './components/WelcomeScreen';
 import { HomeScreen } from './components/HomeScreen';
 import { ProfileScreen } from './components/ProfileScreen';
+import { PersonalInfoForm } from './components/PersonalInfoForm';
 
 type MobileTab = 'home' | 'schemes' | 'compare' | 'saved' | 'profile';
 
@@ -273,12 +274,34 @@ export function App() {
           )}
 
           {activeTab === 'profile' && (
-            <ProfileScreen
-              profile={citizenProfile}
-              onSaveProfile={setCitizenProfile}
-              savedCount={savedIds.length}
-              compareCount={compareIds.length}
-            />
+            <div className="space-y-4">
+              <ProfileScreen
+                profile={citizenProfile}
+                onSaveProfile={setCitizenProfile}
+                savedCount={savedIds.length}
+                compareCount={compareIds.length}
+              />
+              <PersonalInfoForm
+                initialData={{
+                  fullName: citizenProfile.name,
+                  age: String(citizenProfile.age),
+                  annualIncome: String(citizenProfile.annualIncome),
+                  state: citizenProfile.state,
+                  district: citizenProfile.district,
+                }}
+                onSubmitValid={(data) => {
+                  setCitizenProfile((prev) => ({
+                    ...prev,
+                    name: data.fullName,
+                    age: Number(data.age),
+                    annualIncome: Number(data.annualIncome),
+                    occupation: data.employmentStatus,
+                    state: data.state,
+                    district: data.district,
+                  }));
+                }}
+              />
+            </div>
           )}
         </main>
 
