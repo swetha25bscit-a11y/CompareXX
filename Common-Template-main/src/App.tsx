@@ -170,14 +170,20 @@ export function App() {
 
   const savedSchemes = GOVERNMENT_SCHEMES.filter((s) => savedIds.includes(s.id));
 
+  const handleTabChange = (tab: MobileTab) => {
+    setSelectedScheme(null);
+    setShowNotifications(false);
+    setActiveTab(tab);
+  };
+
   if (showWelcome) {
     return <WelcomeScreen onGetStarted={() => setShowWelcome(false)} />;
   }
 
   return (
-    <div className="min-h-screen bg-[#F8F7F4] text-neutral-900 flex justify-center">
+    <div className="min-h-[100dvh] bg-[#F8F7F4] text-neutral-900 flex justify-center">
       {/* Mobile App Container */}
-      <div className="w-full max-w-md bg-[#F8F7F4] min-h-screen shadow-2xl flex flex-col relative border-x border-neutral-200/80">
+      <div className="w-full max-w-md bg-[#F8F7F4] min-h-[100dvh] shadow-2xl flex flex-col relative border-x border-neutral-200/80">
         {/* Top App Bar - Black & Gold */}
         <header className="sticky top-0 z-20 bg-[#111111] text-white px-4 py-3.5 shadow-md border-b border-[#D4AF37]/30">
           <div className="flex items-center justify-between">
@@ -362,7 +368,7 @@ export function App() {
             return (
               <button
                 key={tab.id}
-                onClick={() => setActiveTab(tab.id as MobileTab)}
+                onClick={() => handleTabChange(tab.id as MobileTab)}
                 className={`flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition ${
                   active
                     ? 'bg-[#111111] text-[#D4AF37]'
