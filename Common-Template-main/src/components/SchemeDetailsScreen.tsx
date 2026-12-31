@@ -8,6 +8,9 @@ import {
   ExternalLink,
   Clock,
   ShieldCheck,
+  MapPin,
+  AlertTriangle,
+  BadgeCheck,
 } from 'lucide-react';
 import { GovernmentScheme } from '../types/scheme';
 
@@ -173,28 +176,63 @@ export function SchemeDetailsScreen({
         </div>
       </div>
 
-      {/* Application Procedure */}
-      <div className="rounded-2xl bg-white border border-neutral-200 p-4 space-y-2.5 shadow-sm">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-500">
-          Application Procedure
-        </h3>
-        <ol className="space-y-2">
-          {scheme.nextSteps.map((step, index) => (
-            <li key={index} className="text-xs text-neutral-800 flex items-start gap-2.5">
-              <span className="w-5 h-5 rounded-full bg-[#111111] text-[#D4AF37] text-[10px] font-bold flex items-center justify-center shrink-0">
-                {index + 1}
-              </span>
-              <span className="leading-relaxed">{step}</span>
-            </li>
-          ))}
-        </ol>
+      {/* Application Guidance & Next Steps */}
+      <div className="rounded-2xl bg-white border border-neutral-200 p-4 space-y-3 shadow-sm">
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-500">
+            Next-Step Application Guidance
+          </h3>
+          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+            <BadgeCheck className="w-3 h-3" />
+            Verified Source
+          </span>
+        </div>
+
+        {/* Where to Apply */}
+        <div className="rounded-xl bg-neutral-50 border border-neutral-200/80 p-3 flex items-start gap-2 text-xs">
+          <MapPin className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
+          <div>
+            <span className="font-bold text-neutral-900 block">Where to Apply</span>
+            <span className="text-neutral-600">
+              Online via the official portal below, or in person at your nearest Common Service Centre (CSC) / designated office.
+            </span>
+          </div>
+        </div>
+
+        {/* How to Apply */}
+        <div>
+          <span className="text-xs font-bold text-neutral-800 block mb-2">How to Apply</span>
+          <ol className="space-y-2">
+            {scheme.nextSteps.map((step, index) => (
+              <li key={index} className="text-xs text-neutral-800 flex items-start gap-2.5">
+                <span className="w-5 h-5 rounded-full bg-[#111111] text-[#D4AF37] text-[10px] font-bold flex items-center justify-center shrink-0">
+                  {index + 1}
+                </span>
+                <span className="leading-relaxed">{step}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        {/* Important Instructions */}
+        <div className="rounded-xl bg-[#FEF6DC] border border-[#D4AF37]/40 p-3 flex items-start gap-2 text-xs text-neutral-800">
+          <AlertTriangle className="w-4 h-4 text-[#9A7B1C] shrink-0 mt-0.5" />
+          <div>
+            <span className="font-bold text-[#9A7B1C] block">Important Instructions</span>
+            <span>
+              Ensure your Aadhaar is linked to your bank account for Direct Benefit Transfer (DBT). Only submit details on verified government portals.
+            </span>
+          </div>
+        </div>
+
+        {/* Official Link */}
         <a
           href={scheme.officialPortal}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-2 w-full py-2.5 px-4 rounded-xl bg-[#FEF6DC] text-[#9A7B1C] border border-[#D4AF37]/40 text-xs font-bold flex items-center justify-center gap-1.5 hover:brightness-95 transition"
+          className="w-full py-2.5 px-4 rounded-xl bg-[#111111] text-[#D4AF37] text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-neutral-900 transition"
         >
-          Visit Official Portal
+          Apply on Official Portal
           <ExternalLink className="w-3.5 h-3.5" />
         </a>
       </div>
