@@ -67,7 +67,14 @@ export function App() {
       read: true,
     },
   ]);
-  const [compareIds, setCompareIds] = useState<string[]>(['pm-kisan', 'ayushman-bharat']);
+  const [compareIds, setCompareIds] = useState<string[]>(() => {
+    try {
+      const stored = localStorage.getItem('comparex_compare_ids');
+      return stored ? JSON.parse(stored) : ['pm-kisan', 'ayushman-bharat'];
+    } catch {
+      return ['pm-kisan', 'ayushman-bharat'];
+    }
+  });
   const [savedIds, setSavedIds] = useState<string[]>(() => {
     try {
       const stored = localStorage.getItem('comparex_saved_schemes');
@@ -84,15 +91,48 @@ export function App() {
       // ignore storage errors
     }
   }, [savedIds]);
-  const [citizenProfile, setCitizenProfile] = useState<CitizenProfile>({
-    name: '',
-    age: 28,
-    gender: 'Prefer not to say',
-    occupation: '',
-    annualIncome: 180000,
-    state: '',
-    district: '',
+  const [citizenProfile, setCitizenProfile] = useState<CitizenProfile>(() => {
+    try {
+      const stored = localStorage.getItem('comparex_citizen_profile');
+      return stored
+        ? JSON.parse(stored)
+        : {
+            name: '',
+            age: 28,
+            gender: 'Prefer not to say',
+            occupation: '',
+            annualIncome: 180000,
+            state: '',
+            district: '',
+          };
+    } catch {
+      return {
+        name: '',
+        age: 28,
+        gender: 'Prefer not to say',
+        occupation: '',
+        annualIncome: 180000,
+        state: '',
+        district: '',
+      };
+    }
   });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('comparex_compare_ids', JSON.stringify(compareIds));
+    } catch {
+      // ignore storage errors
+    }
+  }, [compareIds]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('comparex_citizen_profile', JSON.stringify(citizenProfile));
+    } catch {
+      // ignore storage errors
+    }
+  }, [citizenProfile]);
 
   const filteredSchemes = GOVERNMENT_SCHEMES.filter((scheme) => {
     const matchesCategory = selectedCategory === 'All' || scheme.category === selectedCategory;
