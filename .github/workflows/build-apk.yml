@@ -1,0 +1,47 @@
+name: Build CompareX Android APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install dependencies & build web app
+        working-directory: Common-Template-main
+        run: |
+          npm ci
+          npm run build
+
+      - name: Add Capacitor Android & build Debug APK
+        working-directory: Common-Template-main
+        run: |
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npx cap add android
+          npx cap sync android
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload CompareX APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: CompareX-debug-apk
+          path: Common-Template-main/android/app/build/outputs/apk/debug/app-debug.apk
