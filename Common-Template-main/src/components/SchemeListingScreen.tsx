@@ -1,5 +1,5 @@
 import React from 'react';
-import { Search, Eye, Bookmark, X } from 'lucide-react';
+import { Search, Eye, Bookmark, X, GitCompare, CheckSquare, Square } from 'lucide-react';
 import { GovernmentScheme, SchemeCategory, CitizenProfile } from '../types/scheme';
 import { checkSchemeEligibility } from '../utils/eligibility';
 
@@ -15,6 +15,7 @@ interface SchemeListingScreenProps {
   onToggleCompare: (id: string) => void;
   onToggleSaved: (id: string) => void;
   onViewDetails: (scheme: GovernmentScheme) => void;
+  onCompareNow: () => void;
 }
 
 const CATEGORIES: Array<SchemeCategory | 'All'> = [
@@ -40,6 +41,7 @@ export function SchemeListingScreen({
   onToggleCompare,
   onToggleSaved,
   onViewDetails,
+  onCompareNow,
 }: SchemeListingScreenProps) {
   return (
     <div className="space-y-4">
@@ -99,6 +101,33 @@ export function SchemeListingScreen({
             {cat}
           </button>
         ))}
+      </div>
+
+      {/* Selection & Compare Now Bar */}
+      <div className="rounded-2xl bg-[#111111] text-white p-3.5 border border-[#D4AF37]/30 flex items-center justify-between gap-3 shadow-sm">
+        <div>
+          <p className="text-xs font-bold text-[#D4AF37]">
+            {compareIds.length} Scheme{compareIds.length === 1 ? '' : 's'} Selected
+          </p>
+          <p className="text-[11px] text-neutral-300">
+            {compareIds.length < 2
+              ? 'Select at least 2 schemes to compare'
+              : 'Ready for side-by-side comparison'}
+          </p>
+        </div>
+        <button
+          type="button"
+          disabled={compareIds.length < 2}
+          onClick={onCompareNow}
+          className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition ${
+            compareIds.length >= 2
+              ? 'bg-[#D4AF37] text-[#111111] hover:brightness-95'
+              : 'bg-neutral-800 text-neutral-500 cursor-not-allowed'
+          }`}
+        >
+          <GitCompare className="w-3.5 h-3.5" />
+          Compare Now
+        </button>
       </div>
 
       {/* Scheme Cards */}
@@ -178,13 +207,18 @@ export function SchemeListingScreen({
                   </button>
                   <button
                     onClick={() => onToggleCompare(scheme.id)}
-                    className={`py-2 px-3 rounded-xl text-xs font-semibold border transition ${
+                    className={`py-2 px-3 rounded-xl text-xs font-semibold border flex items-center gap-1.5 transition ${
                       isSelected
                         ? 'bg-[#D4AF37] text-[#111111] border-[#D4AF37]'
                         : 'bg-white text-neutral-900 border-neutral-300 hover:border-[#D4AF37]'
                     }`}
                   >
-                    {isSelected ? 'Selected' : '+ Compare'}
+                    {isSelected ? (
+                      <CheckSquare className="w-3.5 h-3.5" />
+                    ) : (
+                      <Square className="w-3.5 h-3.5" />
+                    )}
+                    {isSelected ? 'Selected' : 'Select'}
                   </button>
                 </div>
               </div>

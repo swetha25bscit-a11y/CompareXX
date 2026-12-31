@@ -150,6 +150,7 @@ export function App() {
               onToggleCompare={toggleCompare}
               onToggleSaved={toggleSaved}
               onViewDetails={(scheme) => setSelectedScheme(scheme)}
+              onCompareNow={() => setActiveTab('compare')}
             />
           )}
 
