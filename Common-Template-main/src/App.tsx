@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Home,
   FileText,
@@ -41,7 +41,22 @@ export function App() {
   const [selectedCategory, setSelectedCategory] = useState<SchemeCategory | 'All'>('All');
   const [selectedScheme, setSelectedScheme] = useState<GovernmentScheme | null>(null);
   const [compareIds, setCompareIds] = useState<string[]>(['pm-kisan', 'ayushman-bharat']);
-  const [savedIds, setSavedIds] = useState<string[]>(['pm-kisan']);
+  const [savedIds, setSavedIds] = useState<string[]>(() => {
+    try {
+      const stored = localStorage.getItem('comparex_saved_schemes');
+      return stored ? JSON.parse(stored) : ['pm-kisan'];
+    } catch {
+      return ['pm-kisan'];
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('comparex_saved_schemes', JSON.stringify(savedIds));
+    } catch {
+      // ignore storage errors
+    }
+  }, [savedIds]);
   const [citizenProfile, setCitizenProfile] = useState<CitizenProfile>({
     name: '',
     age: 28,
