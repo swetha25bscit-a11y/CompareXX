@@ -18,6 +18,7 @@ import { HomeScreen } from './components/HomeScreen';
 import { ProfileScreen } from './components/ProfileScreen';
 import { PersonalInfoForm } from './components/PersonalInfoForm';
 import { SchemeListingScreen } from './components/SchemeListingScreen';
+import { SchemeDetailsScreen } from './components/SchemeDetailsScreen';
 
 type MobileTab = 'home' | 'schemes' | 'compare' | 'saved' | 'profile';
 
@@ -37,6 +38,7 @@ export function App() {
   const [activeTab, setActiveTab] = useState<MobileTab>('home');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<SchemeCategory | 'All'>('All');
+  const [selectedScheme, setSelectedScheme] = useState<GovernmentScheme | null>(null);
   const [compareIds, setCompareIds] = useState<string[]>(['pm-kisan', 'ayushman-bharat']);
   const [savedIds, setSavedIds] = useState<string[]>(['pm-kisan']);
   const [citizenProfile, setCitizenProfile] = useState<CitizenProfile>({
@@ -109,7 +111,16 @@ export function App() {
 
         {/* Main Scrollable Content */}
         <main className="flex-1 overflow-y-auto px-4 py-4 pb-24 space-y-4">
-          {activeTab === 'home' && (
+          {selectedScheme ? (
+            <SchemeDetailsScreen
+              scheme={selectedScheme}
+              isCompared={compareIds.includes(selectedScheme.id)}
+              onBack={() => setSelectedScheme(null)}
+              onToggleCompare={toggleCompare}
+            />
+          ) : (
+            <>
+              {activeTab === 'home' && (
             <HomeScreen
               schemes={GOVERNMENT_SCHEMES}
               searchQuery={searchQuery}
@@ -131,7 +142,7 @@ export function App() {
               savedIds={savedIds}
               onToggleCompare={toggleCompare}
               onToggleSaved={toggleSaved}
-              onViewDetails={() => setActiveTab('compare')}
+              onViewDetails={(scheme) => setSelectedScheme(scheme)}
             />
           )}
 
@@ -250,6 +261,8 @@ export function App() {
                 }}
               />
             </div>
+          )}
+            </>
           )}
         </main>
 
