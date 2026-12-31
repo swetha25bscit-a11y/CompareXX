@@ -8,27 +8,40 @@ import {
   Sparkles,
   ArrowRight,
   ChevronRight,
+  Eye,
 } from 'lucide-react';
-import { GovernmentScheme } from '../types/scheme';
+import { CitizenProfile, GovernmentScheme } from '../types/scheme';
+import { checkSchemeEligibility } from '../utils/eligibility';
 
 interface HomeScreenProps {
   schemes: GovernmentScheme[];
+  profile: CitizenProfile;
   searchQuery: string;
   onSearchChange: (q: string) => void;
   onNavigate: (tab: 'home' | 'schemes' | 'compare' | 'saved' | 'profile') => void;
   onToggleCompare: (id: string) => void;
+  onViewDetails: (scheme: GovernmentScheme) => void;
   compareIds: string[];
 }
 
 export function HomeScreen({
   schemes,
+  profile,
   searchQuery,
   onSearchChange,
   onNavigate,
   onToggleCompare,
+  onViewDetails,
   compareIds,
 }: HomeScreenProps) {
   const featuredSchemes = schemes.slice(0, 3);
+  const recommendedSchemes = schemes
+    .map((scheme) => ({
+      scheme,
+      eligibility: checkSchemeEligibility(scheme, profile),
+    }))
+    .filter((item) => item.eligibility.status !== 'Not Eligible')
+    .slice(0, 3);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -175,6 +188,50 @@ export function HomeScreen({
               </div>
             );
           })}
+        </div>
+      </div>
+
+      {/* Recommended Schemes Based on User Details */}
+      <div className="space-y-2.5">
+        <div className="flex items-center justify-between">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-500">
+            Recommended For You
+          </h3>
+          <button
+            onClick={() => onNavigate('profile')}
+            className="text-xs font-semibold text-[#9A7B1C] hover:underline"
+          >
+            Update Profile
+          </button>
+        </div>
+
+        <div className="space-y-2.5">
+          {recommendedSchemes.map(({ scheme, eligibility }) => (
+            <div
+              key={scheme.id}
+              className="rounded-2xl bg-white border border-[#D4AF37]/40 p-3.5 shadow-sm space-y-2"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <span className="inline-block text-[10px] font-bold uppercase tracking-wide text-[#9A7B1C] bg-[#FEF6DC] px-2 py-0.5 rounded-md">
+                    {eligibility.status}
+                  </span>
+                  <h4 className="text-sm font-bold text-neutral-900 mt-1">{scheme.name}</h4>
+                </div>
+                <button
+                  onClick={() => onViewDetails(scheme)}
+                  className="shrink-0 inline-flex items-center gap-1 text-xs font-bold px-3 py-1.5 rounded-xl bg-[#111111] text-[#D4AF37]"
+                >
+                  <Eye className="w-3.5 h-3.5" />
+                  View Details
+                </button>
+              </div>
+              <p className="text-xs text-neutral-600">
+                <span className="font-semibold text-neutral-800">Why recommended:</span>{' '}
+                {eligibility.reason}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </div>

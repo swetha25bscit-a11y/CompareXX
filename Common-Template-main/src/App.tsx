@@ -130,10 +130,12 @@ export function App() {
               {activeTab === 'home' && (
             <HomeScreen
               schemes={GOVERNMENT_SCHEMES}
+              profile={citizenProfile}
               searchQuery={searchQuery}
               onSearchChange={setSearchQuery}
               onNavigate={setActiveTab}
               onToggleCompare={toggleCompare}
+              onViewDetails={(scheme) => setSelectedScheme(scheme)}
               compareIds={compareIds}
             />
           )}
